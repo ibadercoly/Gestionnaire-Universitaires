@@ -1,0 +1,66 @@
+<section class="payments">
+  <h1>{{ isAdmin() ? 'Gestion des paiements' : 'Mes paiements de scolarité' }}</h1>
+
+  @if (returnStatus() === 'success') {
+    <p class="banner banner--success">Paiement reçu, en cours de confirmation.</p>
+  } @else if (returnStatus() === 'cancelled') {
+    <p class="banner banner--cancelled">Paiement annulé.</p>
+  }
+
+  @if (checkoutError()) {
+    <p class="error">{{ checkoutError() }}</p>
+  }
+
+  @if (loading()) {
+    <p>Chargement...</p>
+  } @else if (loadError()) {
+    <p class="error">Impossible de charger les paiements.</p>
+  } @else if (payments().length === 0) {
+    <p>Aucun paiement.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          @if (isAdmin()) {
+            <th>Étudiant</th>
+          }
+          <th>Description</th>
+          <th>Montant</th>
+          <th>Statut</th>
+          <th>Date</th>
+          @if (!isAdmin()) {
+            <th></th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (payment of payments(); track payment.id) {
+          <tr>
+            @if (isAdmin()) {
+              <td>{{ payment.studentName }}</td>
+            }
+            <td>{{ payment.description }}</td>
+            <td>{{ payment.amount }} {{ payment.currency }}</td>
+            <td>
+              <span class="status" [class]="'status--' + payment.status">{{ statusLabel(payment.status) }}</span>
+            </td>
+            <td>{{ (payment.paidAt ?? payment.createdAt) | date: 'dd/MM/yyyy' }}</td>
+            @if (!isAdmin()) {
+              <td>
+                @if (payment.status === 'pending') {
+                  <button
+                    type="button"
+                    [disabled]="initiatingPaymentId() === payment.id"
+                    (click)="payNow(payment)"
+                  >
+                    {{ initiatingPaymentId() === payment.id ? 'Redirection...' : 'Payer' }}
+                  </button>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

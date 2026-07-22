@@ -1,0 +1,78 @@
+<section class="library">
+  <h1>Bibliothèque pédagogique</h1>
+
+  @if (canUpload()) {
+    <div class="upload-panel">
+      <h2>Déposer un document</h2>
+
+      <div class="field">
+        <label for="courseName">Cours</label>
+        <input
+          id="courseName"
+          type="text"
+          [ngModel]="courseName()"
+          (ngModelChange)="courseName.set($event)"
+        />
+      </div>
+
+      <div class="field">
+        <label for="file">Fichier (.pdf, .docx — 10 Mo max)</label>
+        <input id="file" type="file" [accept]="acceptAttribute" (change)="onFileSelected($event)" />
+      </div>
+
+      @if (uploadError()) {
+        <p class="error">{{ uploadError() }}</p>
+      }
+
+      @if (uploading()) {
+        <div class="progress" role="progressbar" [attr.aria-valuenow]="uploadProgress() ?? 0" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill" [style.width.%]="uploadProgress() ?? 0"></div>
+        </div>
+        <p class="progress-label">{{ uploadProgress() ?? 0 }}%</p>
+      }
+
+      <button type="button" [disabled]="uploading() || !selectedFile()" (click)="onUpload()">
+        {{ uploading() ? 'Envoi en cours...' : 'Envoyer' }}
+      </button>
+    </div>
+  }
+
+  @if (loading()) {
+    <p>Chargement des documents...</p>
+  } @else if (loadError()) {
+    <p class="error">Impossible de charger les documents.</p>
+  } @else if (documents().length === 0) {
+    <p>Aucun document disponible.</p>
+  } @else {
+    @if (downloadError()) {
+      <p class="error">{{ downloadError() }}</p>
+    }
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Cours</th>
+          <th>Taille</th>
+          <th>Déposé par</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (doc of documents(); track doc.id) {
+          <tr>
+            <td>{{ doc.fileName }}</td>
+            <td>{{ doc.courseName }}</td>
+            <td>{{ formatFileSize(doc.fileSize) }}</td>
+            <td>{{ doc.uploadedByName }}</td>
+            <td>
+              <button type="button" [disabled]="downloadingId() === doc.id" (click)="onDownload(doc)">
+                {{ downloadingId() === doc.id ? 'Téléchargement...' : 'Télécharger' }}
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

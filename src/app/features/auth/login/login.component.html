@@ -1,0 +1,100 @@
+<div class="login-page">
+  <aside class="brand-panel">
+    <div class="brand-panel__decor" aria-hidden="true"></div>
+
+    <div class="brand-panel__content">
+      <h1 class="brand-panel__title" i18n="@@appName">Gestion universitaire</h1>
+      <p class="brand-panel__tagline" i18n="@@loginBrandTagline">La plateforme de gestion académique tout-en-un</p>
+
+      <ul class="brand-panel__features">
+        <li class="brand-panel__feature">
+          <span class="brand-panel__feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6" />
+              <path d="M9 13h6" />
+              <path d="M9 17h6" />
+            </svg>
+          </span>
+          <span i18n="@@loginFeatureGrades">Gestion des notes</span>
+        </li>
+        <li class="brand-panel__feature">
+          <span class="brand-panel__feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+          </span>
+          <span i18n="@@loginFeatureSchedule">Emplois du temps</span>
+        </li>
+        <li class="brand-panel__feature">
+          <span class="brand-panel__feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 17l6-6 4 4 8-8" />
+              <path d="M17 7h4v4" />
+            </svg>
+          </span>
+          <span i18n="@@loginFeatureTracking">Suivi académique</span>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="form-panel">
+    <div class="form-panel__container">
+      <h2 class="form-title" i18n="@@loginFormTitle">Connexion</h2>
+      <p class="form-subtitle" i18n="@@loginSubtitle">Accédez à votre espace personnel</p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="email" i18n="@@loginEmailLabel">Email</label>
+          <input
+            id="email"
+            type="email"
+            class="field-input"
+            [class.field-input--error]="form.controls.email.invalid && form.controls.email.touched"
+            formControlName="email"
+            autocomplete="email"
+          />
+          @if (form.controls.email.invalid && form.controls.email.touched) {
+            <p class="field-error">
+              @if (form.controls.email.errors?.['required']) {
+                <span i18n="@@loginEmailRequired">L'email est requis.</span>
+              } @else if (form.controls.email.errors?.['email']) {
+                <span i18n="@@loginEmailInvalid">Le format de l'email est invalide.</span>
+              }
+            </p>
+          }
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="password" i18n="@@loginPasswordLabel">Mot de passe</label>
+          <input
+            id="password"
+            type="password"
+            class="field-input"
+            [class.field-input--error]="form.controls.password.invalid && form.controls.password.touched"
+            formControlName="password"
+            autocomplete="current-password"
+          />
+          @if (form.controls.password.invalid && form.controls.password.touched) {
+            <p class="field-error" i18n="@@loginPasswordRequired">Le mot de passe est requis.</p>
+          }
+        </div>
+
+        @if (loginError()) {
+          <div class="global-error" role="alert">{{ loginError() }}</div>
+        }
+
+        <button type="submit" class="submit-btn" [disabled]="submitting()">
+          @if (submitting()) {
+            <span class="spinner" aria-hidden="true"></span>
+            <span i18n="@@loginSubmitting">Connexion en cours…</span>
+          } @else {
+            <span i18n="@@loginSubmit">Se connecter</span>
+          }
+        </button>
+      </form>
+    </div>
+  </main>
+</div>

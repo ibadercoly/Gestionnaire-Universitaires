@@ -1,0 +1,40 @@
+<section class="student-form">
+  <h1>{{ id() ? "Modifier l'étudiant" : 'Nouvel étudiant' }}</h1>
+
+  @if (loading()) {
+    <p>Chargement...</p>
+  } @else if (loadError()) {
+    <p class="error">Impossible de charger cet étudiant.</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="field">
+        <label for="firstName">Prénom</label>
+        <input id="firstName" type="text" formControlName="firstName" />
+      </div>
+
+      <div class="field">
+        <label for="lastName">Nom</label>
+        <input id="lastName" type="text" formControlName="lastName" />
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" />
+      </div>
+
+      <div class="field">
+        <label for="program">Filière</label>
+        <input id="program" type="text" formControlName="program" />
+      </div>
+
+      @if (submitError()) {
+        <p class="error">{{ submitError() }}</p>
+      }
+
+      <div class="actions">
+        <button type="submit" [disabled]="saving()">Enregistrer</button>
+        <a routerLink="/students">Annuler</a>
+      </div>
+    </form>
+  }
+</section>

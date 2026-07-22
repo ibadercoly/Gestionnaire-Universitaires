@@ -1,0 +1,74 @@
+<form class="register-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <h1>Inscription étudiant</h1>
+
+  <div class="field">
+    <label for="firstName">Prénom</label>
+    <input id="firstName" type="text" formControlName="firstName" autocomplete="given-name" />
+    @if (form.controls.firstName.invalid && (form.controls.firstName.touched || submitted)) {
+      <p class="error">Le prénom est requis.</p>
+    }
+  </div>
+
+  <div class="field">
+    <label for="lastName">Nom</label>
+    <input id="lastName" type="text" formControlName="lastName" autocomplete="family-name" />
+    @if (form.controls.lastName.invalid && (form.controls.lastName.touched || submitted)) {
+      <p class="error">Le nom est requis.</p>
+    }
+  </div>
+
+  <div class="field">
+    <label for="email">Email universitaire</label>
+    <input id="email" type="email" formControlName="email" autocomplete="email" />
+    @if (form.controls.email.invalid && (form.controls.email.touched || submitted)) {
+      <ul class="error">
+        @if (form.controls.email.errors?.['required']) {
+          <li>L'email est requis.</li>
+        }
+        @if (form.controls.email.errors?.['email']) {
+          <li>Le format de l'email est invalide.</li>
+        }
+        @if (form.controls.email.errors?.['universityEmailDomain']) {
+          <li>L'email doit appartenir au domaine {{ universityEmailDomain }}.</li>
+        }
+      </ul>
+    }
+  </div>
+
+  <div class="field">
+    <label for="password">Mot de passe</label>
+    <input id="password" type="password" formControlName="password" autocomplete="new-password" />
+    @if (form.controls.password.invalid && (form.controls.password.touched || submitted)) {
+      <ul class="error">
+        @if (form.controls.password.errors?.['required']) {
+          <li>Le mot de passe est requis.</li>
+        }
+        @if (form.controls.password.errors?.['passwordStrength']?.minLength) {
+          <li>Le mot de passe doit contenir au moins 12 caractères.</li>
+        }
+        @if (form.controls.password.errors?.['passwordStrength']?.uppercase) {
+          <li>Le mot de passe doit contenir au moins une majuscule.</li>
+        }
+        @if (form.controls.password.errors?.['passwordStrength']?.digit) {
+          <li>Le mot de passe doit contenir au moins un chiffre.</li>
+        }
+        @if (form.controls.password.errors?.['passwordStrength']?.specialChar) {
+          <li>Le mot de passe doit contenir au moins un caractère spécial.</li>
+        }
+      </ul>
+    }
+  </div>
+
+  <div class="field">
+    <label for="confirmPassword">Confirmer le mot de passe</label>
+    <input id="confirmPassword" type="password" formControlName="confirmPassword" autocomplete="new-password" />
+    @if (form.controls.confirmPassword.invalid && (form.controls.confirmPassword.touched || submitted)) {
+      <p class="error">La confirmation du mot de passe est requise.</p>
+    }
+    @if (form.errors?.['passwordsMismatch'] && (form.controls.confirmPassword.touched || submitted)) {
+      <p class="error">Les mots de passe ne correspondent pas.</p>
+    }
+  </div>
+
+  <button type="submit">S'inscrire</button>
+</form>

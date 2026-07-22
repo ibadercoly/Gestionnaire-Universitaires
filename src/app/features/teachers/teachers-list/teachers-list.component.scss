@@ -1,0 +1,68 @@
+.teachers {
+  padding: 1.5rem;
+}
+
+.teachers-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+
+  .btn {
+    padding: 0.5rem 1rem;
+    background: #1a56db;
+    color: #fff;
+    border-radius: 0.25rem;
+    text-decoration: none;
+  }
+}
+
+.error {
+  color: #b3261e;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.account {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: #e6f4ea;
+  color: #1e7e34;
+
+  &--inactive {
+    background: #eef0f2;
+    color: #555;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+
+  .danger {
+    color: #b3261e;
+  }
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}

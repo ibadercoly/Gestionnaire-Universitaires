@@ -1,0 +1,17 @@
+<div class="widget">
+  <h2>Notifications</h2>
+
+  @if (loading()) {
+    <p>Chargement...</p>
+  } @else if (error()) {
+    <p class="error">Impossible de charger les notifications.</p>
+  } @else if (notifications().length === 0) {
+    <p>Aucune notification.</p>
+  } @else {
+    <ul>
+      @for (notification of notifications(); track notification.id) {
+        <li [class.unread]="!notification.read">{{ notification.message }}</li>
+      }
+    </ul>
+  }
+</div>

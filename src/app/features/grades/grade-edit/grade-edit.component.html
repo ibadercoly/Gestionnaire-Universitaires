@@ -1,0 +1,26 @@
+<section class="grade-edit">
+  <h1>Modifier la note</h1>
+
+  @if (loading()) {
+    <p>Chargement...</p>
+  } @else if (loadError()) {
+    <p class="error">Impossible de charger cette note.</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="field">
+        <label for="value">Note</label>
+        <input id="value" type="number" formControlName="value" />
+      </div>
+
+      <div class="field">
+        <label for="comment">Commentaire</label>
+        <textarea id="comment" formControlName="comment"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="saving()">Enregistrer</button>
+        <a routerLink="/grades">Annuler</a>
+      </div>
+    </form>
+  }
+</section>

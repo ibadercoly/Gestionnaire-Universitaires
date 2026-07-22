@@ -1,0 +1,7 @@
+@if (isAdmin()) {
+  <app-admin-dashboard />
+} @else if (isTeacher()) {
+  <app-teacher-dashboard />
+} @else {
+  <app-student-dashboard />
+}

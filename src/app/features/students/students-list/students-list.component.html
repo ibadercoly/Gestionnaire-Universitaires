@@ -1,0 +1,122 @@
+<section class="students">
+  <div class="page-header">
+    <h1 i18n="@@studentsTitle">Gestion des étudiants</h1>
+    <div class="header-actions">
+      <button type="button" mat-stroked-button [disabled]="exporting()" (click)="exportToExcel()">
+        @if (exporting()) {
+          <mat-progress-spinner diameter="18" mode="indeterminate" />
+        } @else {
+          <span i18n="@@studentsExportExcel">Exporter (Excel)</span>
+        }
+      </button>
+      <a mat-raised-button color="primary" routerLink="/students/new">
+        <mat-icon>add</mat-icon>
+        <span i18n="@@studentsNew">Nouvel étudiant</span>
+      </a>
+    </div>
+  </div>
+
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label i18n="@@studentsSearchLabel">Rechercher (nom, email)</mat-label>
+    <input matInput type="search" (input)="onSearchInput($event)" />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  @if (actionError()) {
+    <p class="error" role="alert">{{ actionError() }}</p>
+  }
+
+  @if (exportError()) {
+    <p class="error" role="alert">{{ exportError() }}</p>
+  }
+
+  @if (loading()) {
+    <p i18n="@@studentsLoading">Chargement...</p>
+  } @else if (loadError()) {
+    <p class="error" i18n="@@studentsLoadError">Impossible de charger les étudiants.</p>
+  } @else if (students().length === 0) {
+    <p i18n="@@studentsEmpty">Aucun étudiant trouvé.</p>
+  } @else {
+    <div class="table-scroll">
+      <table mat-table [dataSource]="students()">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef i18n="@@studentsColName">Nom</th>
+          <td mat-cell *matCellDef="let student">{{ student.firstName }} {{ student.lastName }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef i18n="@@studentsColEmail">Email</th>
+          <td mat-cell *matCellDef="let student">{{ student.email }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="program">
+          <th mat-header-cell *matHeaderCellDef i18n="@@studentsColProgram">Filière</th>
+          <td mat-cell *matCellDef="let student">{{ student.program }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef i18n="@@studentsColStatus">Statut</th>
+          <td mat-cell *matCellDef="let student">
+            <span class="status" [class.status--inactive]="!student.active">
+              @if (student.active) {
+                <span i18n="@@studentsStatusActive">Actif</span>
+              } @else {
+                <span i18n="@@studentsStatusInactive">Désactivé</span>
+              }
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let student" class="actions-cell">
+            <a mat-button color="primary" [routerLink]="['/students', student.id, 'edit']" i18n="@@studentsEdit"
+              >Modifier</a
+            >
+
+            @if (student.active) {
+              @if (confirmingDeactivateId() === student.id) {
+                <button
+                  type="button"
+                  mat-button
+                  color="warn"
+                  [disabled]="deactivatingId() === student.id"
+                  (click)="confirmDeactivate(student)"
+                >
+                  @if (deactivatingId() === student.id) {
+                    <span i18n="@@studentsDeactivating">Désactivation...</span>
+                  } @else {
+                    <span i18n="@@studentsConfirmDeactivate">Confirmer ?</span>
+                  }
+                </button>
+                <button type="button" mat-button (click)="cancelDeactivate()" i18n="@@studentsCancel">Annuler</button>
+              } @else {
+                <button
+                  type="button"
+                  mat-button
+                  color="warn"
+                  (click)="askDeactivate(student.id)"
+                  i18n="@@studentsDeactivate"
+                >
+                  Désactiver
+                </button>
+              }
+            }
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+
+    <mat-paginator
+      [length]="total()"
+      [pageSize]="pageSize"
+      [pageIndex]="page() - 1"
+      [pageSizeOptions]="[pageSize]"
+      [hidePageSize]="true"
+      (page)="onPage($event)"
+    />
+  }
+</section>

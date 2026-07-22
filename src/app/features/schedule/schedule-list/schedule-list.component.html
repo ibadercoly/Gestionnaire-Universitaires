@@ -1,0 +1,35 @@
+<section class="schedule">
+  <header class="schedule-header">
+    <h1>Emploi du temps</h1>
+    @if (canManage()) {
+      <a class="btn" routerLink="/schedule/new">Ajouter un créneau</a>
+    }
+  </header>
+
+  @if (loading()) {
+    <p>Chargement de l'emploi du temps...</p>
+  } @else if (error()) {
+    <p class="error">Impossible de charger l'emploi du temps.</p>
+  } @else {
+    <div class="week-grid">
+      @for (day of days(); track day.dayOfWeek) {
+        <div class="day-column">
+          <h2>{{ day.label }}</h2>
+          @if (day.slots.length === 0) {
+            <p class="empty">Aucun cours</p>
+          }
+          @for (slot of day.slots; track slot.id) {
+            <div class="slot-card">
+              <p class="slot-time">{{ slot.startTime }} – {{ slot.endTime }}</p>
+              <p class="slot-course">{{ slot.courseName }}</p>
+              <p class="slot-meta">{{ slot.room }} · {{ slot.teacherName }}</p>
+              @if (canManage()) {
+                <a [routerLink]="['/schedule', slot.id, 'edit']">Modifier</a>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</section>

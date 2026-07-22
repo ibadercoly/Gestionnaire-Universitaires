@@ -1,0 +1,23 @@
+<div class="widget">
+  <h2>Taux de réussite par filière</h2>
+
+  @if (loading()) {
+    <p>Chargement...</p>
+  } @else if (error()) {
+    <p class="error">Impossible de charger les statistiques.</p>
+  } @else if (rates().length === 0) {
+    <p>Aucune donnée disponible.</p>
+  } @else {
+    <ul>
+      @for (rate of rates(); track rate.programName) {
+        <li>
+          <span class="program">{{ rate.programName }}</span>
+          <div class="bar">
+            <div class="bar-fill" [style.width.%]="rate.successRatePercent"></div>
+          </div>
+          <span class="value">{{ rate.successRatePercent }}%</span>
+        </li>
+      }
+    </ul>
+  }
+</div>

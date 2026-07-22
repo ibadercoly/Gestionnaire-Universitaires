@@ -1,0 +1,19 @@
+<div class="widget">
+  <h2>Nombre d'étudiants</h2>
+
+  @if (loading()) {
+    <p>Chargement...</p>
+  } @else if (error()) {
+    <p class="error">Impossible de charger les effectifs.</p>
+  } @else if (summary(); as data) {
+    <p class="total">{{ data.totalStudents }}</p>
+    <ul>
+      @for (program of data.byProgram; track program.programName) {
+        <li>
+          <span class="program">{{ program.programName }}</span>
+          <span class="count">{{ program.count }}</span>
+        </li>
+      }
+    </ul>
+  }
+</div>

@@ -1,0 +1,99 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav
+    #drawer
+    class="sidenav"
+    fixedInViewport
+    [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+    [mode]="(isHandset$ | async) ? 'over' : 'side'"
+    [opened]="(isHandset$ | async) === false"
+  >
+    <mat-toolbar i18n="@@appName">Gestion universitaire</mat-toolbar>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle i18n="@@navDashboard">Tableau de bord</span>
+      </a>
+      <a mat-list-item routerLink="/grades" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>grade</mat-icon>
+        <span matListItemTitle i18n="@@navGrades">Notes</span>
+      </a>
+      <a mat-list-item routerLink="/schedule" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>calendar_month</mat-icon>
+        <span matListItemTitle i18n="@@navSchedule">Emploi du temps</span>
+      </a>
+      <a mat-list-item routerLink="/library" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>menu_book</mat-icon>
+        <span matListItemTitle i18n="@@navLibrary">Bibliothèque</span>
+      </a>
+      <a mat-list-item routerLink="/messaging" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>chat</mat-icon>
+        <span matListItemTitle i18n="@@navMessaging">Messagerie</span>
+      </a>
+      <a mat-list-item routerLink="/payments" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>payments</mat-icon>
+        <span matListItemTitle i18n="@@navPayments">Paiements</span>
+      </a>
+      @if (isAdmin()) {
+        <a mat-list-item routerLink="/students" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>school</mat-icon>
+          <span matListItemTitle i18n="@@navStudents">Étudiants</span>
+        </a>
+        <a mat-list-item routerLink="/teachers" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>person</mat-icon>
+          <span matListItemTitle i18n="@@navTeachers">Enseignants</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      @if (isHandset$ | async) {
+        <button
+          type="button"
+          mat-icon-button
+          aria-label="Ouvrir le menu"
+          i18n-aria-label="@@toggleMenuAria"
+          (click)="drawer.toggle()"
+        >
+          <mat-icon aria-hidden="true">menu</mat-icon>
+        </button>
+      }
+
+      <span i18n="@@appName">Gestion universitaire</span>
+
+      <span class="spacer"></span>
+
+      @if (themeService.theme() === 'dark') {
+        <button
+          type="button"
+          mat-icon-button
+          aria-label="Passer au thème clair"
+          i18n-aria-label="@@themeToggleToLight"
+          (click)="themeService.toggle()"
+        >
+          <mat-icon>light_mode</mat-icon>
+        </button>
+      } @else {
+        <button
+          type="button"
+          mat-icon-button
+          aria-label="Passer au thème sombre"
+          i18n-aria-label="@@themeToggleToDark"
+          (click)="themeService.toggle()"
+        >
+          <mat-icon>dark_mode</mat-icon>
+        </button>
+      }
+
+      <button type="button" mat-button (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span i18n="@@logoutButton">Déconnexion</span>
+      </button>
+    </mat-toolbar>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="fr" target-language="en" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="appName" datatype="html">
+        <source>Gestion universitaire</source>
+        <target>University Management</target>
+      </trans-unit>
+      <trans-unit id="loginBrandTagline" datatype="html">
+        <source>La plateforme de gestion académique tout-en-un</source>
+        <target>The all-in-one academic management platform</target>
+      </trans-unit>
+      <trans-unit id="loginFeatureGrades" datatype="html">
+        <source>Gestion des notes</source>
+        <target>Grade management</target>
+      </trans-unit>
+      <trans-unit id="loginFeatureSchedule" datatype="html">
+        <source>Emplois du temps</source>
+        <target>Class schedules</target>
+      </trans-unit>
+      <trans-unit id="loginFeatureTracking" datatype="html">
+        <source>Suivi académique</source>
+        <target>Academic tracking</target>
+      </trans-unit>
+      <trans-unit id="loginFormTitle" datatype="html">
+        <source>Connexion</source>
+        <target>Sign in</target>
+      </trans-unit>
+      <trans-unit id="loginSubtitle" datatype="html">
+        <source>Accédez à votre espace personnel</source>
+        <target>Access your personal space</target>
+      </trans-unit>
+      <trans-unit id="loginSubmitting" datatype="html">
+        <source>Connexion en cours…</source>
+        <target>Signing in…</target>
+      </trans-unit>
+      <trans-unit id="loginEmailLabel" datatype="html">
+        <source>Email</source>
+        <target>Email</target>
+      </trans-unit>
+      <trans-unit id="loginEmailRequired" datatype="html">
+        <source>L&apos;email est requis.</source>
+        <target>Email is required.</target>
+      </trans-unit>
+      <trans-unit id="loginEmailInvalid" datatype="html">
+        <source>Le format de l&apos;email est invalide.</source>
+        <target>Invalid email format.</target>
+      </trans-unit>
+      <trans-unit id="loginPasswordLabel" datatype="html">
+        <source>Mot de passe</source>
+        <target>Password</target>
+      </trans-unit>
+      <trans-unit id="loginPasswordRequired" datatype="html">
+        <source>Le mot de passe est requis.</source>
+        <target>Password is required.</target>
+      </trans-unit>
+      <trans-unit id="loginSubmit" datatype="html">
+        <source>Se connecter</source>
+        <target>Sign in</target>
+      </trans-unit>
+      <trans-unit id="loginErrorInvalidCredentials" datatype="html">
+        <source>Email ou mot de passe incorrect.</source>
+        <target>Incorrect email or password.</target>
+      </trans-unit>
+      <trans-unit id="gradesTitle" datatype="html">
+        <source>Notes</source>
+        <target>Grades</target>
+      </trans-unit>
+      <trans-unit id="gradesExportPdf" datatype="html">
+        <source>Exporter le bulletin (PDF)</source>
+        <target>Export transcript (PDF)</target>
+      </trans-unit>
+      <trans-unit id="gradesLoading" datatype="html">
+        <source>Chargement des notes...</source>
+        <target>Loading grades...</target>
+      </trans-unit>
+      <trans-unit id="gradesLoadError" datatype="html">
+        <source>Impossible de charger les notes.</source>
+        <target>Unable to load grades.</target>
+      </trans-unit>
+      <trans-unit id="gradesEmpty" datatype="html">
+        <source>Aucune note pour le moment.</source>
+        <target>No grades yet.</target>
+      </trans-unit>
+      <trans-unit id="gradesColCourse" datatype="html">
+        <source>Matière</source>
+        <target>Subject</target>
+      </trans-unit>
+      <trans-unit id="gradesColGrade" datatype="html">
+        <source>Note</source>
+        <target>Grade</target>
+      </trans-unit>
+      <trans-unit id="gradesColDate" datatype="html">
+        <source>Date</source>
+        <target>Date</target>
+      </trans-unit>
+      <trans-unit id="gradesColComment" datatype="html">
+        <source>Commentaire</source>
+        <target>Comment</target>
+      </trans-unit>
+      <trans-unit id="gradesEdit" datatype="html">
+        <source>Modifier</source>
+        <target>Edit</target>
+      </trans-unit>
+      <trans-unit id="gradesExportError" datatype="html">
+        <source>L&apos;export du bulletin a échoué. Veuillez réessayer.</source>
+        <target>Failed to export the transcript. Please try again.</target>
+      </trans-unit>
+      <trans-unit id="studentsTitle" datatype="html">
+        <source>Gestion des étudiants</source>
+        <target>Student Management</target>
+      </trans-unit>
+      <trans-unit id="studentsExportExcel" datatype="html">
+        <source>Exporter (Excel)</source>
+        <target>Export (Excel)</target>
+      </trans-unit>
+      <trans-unit id="studentsNew" datatype="html">
+        <source>Nouvel étudiant</source>
+        <target>New Student</target>
+      </trans-unit>
+      <trans-unit id="studentsSearchLabel" datatype="html">
+        <source>Rechercher (nom, email)</source>
+        <target>Search (name, email)</target>
+      </trans-unit>
+      <trans-unit id="studentsLoading" datatype="html">
+        <source>Chargement...</source>
+        <target>Loading...</target>
+      </trans-unit>
+      <trans-unit id="studentsLoadError" datatype="html">
+        <source>Impossible de charger les étudiants.</source>
+        <target>Unable to load students.</target>
+      </trans-unit>
+      <trans-unit id="studentsEmpty" datatype="html">
+        <source>Aucun étudiant trouvé.</source>
+        <target>No students found.</target>
+      </trans-unit>
+      <trans-unit id="studentsColName" datatype="html">
+        <source>Nom</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="studentsColEmail" datatype="html">
+        <source>Email</source>
+        <target>Email</target>
+      </trans-unit>
+      <trans-unit id="studentsColProgram" datatype="html">
+        <source>Filière</source>
+        <target>Program</target>
+      </trans-unit>
+      <trans-unit id="studentsColStatus" datatype="html">
+        <source>Statut</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="studentsStatusActive" datatype="html">
+        <source>Actif</source>
+        <target>Active</target>
+      </trans-unit>
+      <trans-unit id="studentsStatusInactive" datatype="html">
+        <source>Désactivé</source>
+        <target>Deactivated</target>
+      </trans-unit>
+      <trans-unit id="studentsEdit" datatype="html">
+        <source>Modifier</source>
+        <target>Edit</target>
+      </trans-unit>
+      <trans-unit id="studentsDeactivating" datatype="html">
+        <source>Désactivation...</source>
+        <target>Deactivating...</target>
+      </trans-unit>
+      <trans-unit id="studentsConfirmDeactivate" datatype="html">
+        <source>Confirmer ?</source>
+        <target>Confirm?</target>
+      </trans-unit>
+      <trans-unit id="studentsCancel" datatype="html">
+        <source>Annuler</source>
+        <target>Cancel</target>
+      </trans-unit>
+      <trans-unit id="studentsDeactivate" datatype="html">
+        <source> Désactiver </source>
+        <target> Deactivate </target>
+      </trans-unit>
+      <trans-unit id="studentsDeactivateError" datatype="html">
+        <source>La désactivation a échoué. Veuillez réessayer.</source>
+        <target>Deactivation failed. Please try again.</target>
+      </trans-unit>
+      <trans-unit id="studentsExportError" datatype="html">
+        <source>L&apos;export a échoué. Veuillez réessayer.</source>
+        <target>Export failed. Please try again.</target>
+      </trans-unit>
+      <trans-unit id="navDashboard" datatype="html">
+        <source>Tableau de bord</source>
+        <target>Dashboard</target>
+      </trans-unit>
+      <trans-unit id="navGrades" datatype="html">
+        <source>Notes</source>
+        <target>Grades</target>
+      </trans-unit>
+      <trans-unit id="navSchedule" datatype="html">
+        <source>Emploi du temps</source>
+        <target>Schedule</target>
+      </trans-unit>
+      <trans-unit id="navLibrary" datatype="html">
+        <source>Bibliothèque</source>
+        <target>Library</target>
+      </trans-unit>
+      <trans-unit id="navMessaging" datatype="html">
+        <source>Messagerie</source>
+        <target>Messaging</target>
+      </trans-unit>
+      <trans-unit id="navPayments" datatype="html">
+        <source>Paiements</source>
+        <target>Payments</target>
+      </trans-unit>
+      <trans-unit id="navStudents" datatype="html">
+        <source>Étudiants</source>
+        <target>Students</target>
+      </trans-unit>
+      <trans-unit id="navTeachers" datatype="html">
+        <source>Enseignants</source>
+        <target>Teachers</target>
+      </trans-unit>
+      <trans-unit id="toggleMenuAria" datatype="html">
+        <source>Ouvrir le menu</source>
+        <target>Open menu</target>
+      </trans-unit>
+      <trans-unit id="themeToggleToLight" datatype="html">
+        <source>Passer au thème clair</source>
+        <target>Switch to light theme</target>
+      </trans-unit>
+      <trans-unit id="themeToggleToDark" datatype="html">
+        <source>Passer au thème sombre</source>
+        <target>Switch to dark theme</target>
+      </trans-unit>
+      <trans-unit id="logoutButton" datatype="html">
+        <source>Déconnexion</source>
+        <target>Log out</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

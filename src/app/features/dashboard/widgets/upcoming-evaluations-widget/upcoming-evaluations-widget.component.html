@@ -1,0 +1,21 @@
+<div class="widget">
+  <h2>Prochaines évaluations</h2>
+
+  @if (loading()) {
+    <p>Chargement...</p>
+  } @else if (error()) {
+    <p class="error">Impossible de charger les évaluations.</p>
+  } @else if (evaluations().length === 0) {
+    <p>Aucune évaluation à venir.</p>
+  } @else {
+    <ul>
+      @for (evaluation of evaluations(); track evaluation.id) {
+        <li>
+          <span class="course">{{ evaluation.courseName }}</span>
+          <span class="type">{{ evaluation.type }}</span>
+          <span class="date">{{ evaluation.date | date: 'dd/MM/yyyy' }}</span>
+        </li>
+      }
+    </ul>
+  }
+</div>

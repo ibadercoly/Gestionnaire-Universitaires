@@ -1,0 +1,64 @@
+<section class="grade-list">
+  <div class="page-header">
+    <h1 i18n="@@gradesTitle">Notes</h1>
+    @if (canExportBulletin() && grades().length > 0) {
+      <button type="button" mat-stroked-button color="primary" [disabled]="exporting()" (click)="exportBulletin()">
+        @if (exporting()) {
+          <mat-progress-spinner diameter="18" mode="indeterminate" />
+        } @else {
+          <span i18n="@@gradesExportPdf">Exporter le bulletin (PDF)</span>
+        }
+      </button>
+    }
+  </div>
+
+  @if (exportError()) {
+    <p class="error" role="alert">{{ exportError() }}</p>
+  }
+
+  @if (loading()) {
+    <p i18n="@@gradesLoading">Chargement des notes...</p>
+  } @else if (error()) {
+    <p class="error" i18n="@@gradesLoadError">Impossible de charger les notes.</p>
+  } @else if (grades().length === 0) {
+    <p i18n="@@gradesEmpty">Aucune note pour le moment.</p>
+  } @else {
+    <div class="table-scroll">
+      <table mat-table [dataSource]="grades()">
+        <ng-container matColumnDef="courseName">
+          <th mat-header-cell *matHeaderCellDef i18n="@@gradesColCourse">Matière</th>
+          <td mat-cell *matCellDef="let grade">{{ grade.courseName }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="value">
+          <th mat-header-cell *matHeaderCellDef i18n="@@gradesColGrade">Note</th>
+          <td mat-cell *matCellDef="let grade">{{ grade.value }} / {{ grade.maxValue }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef i18n="@@gradesColDate">Date</th>
+          <td mat-cell *matCellDef="let grade">{{ grade.date }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="comment">
+          <th mat-header-cell *matHeaderCellDef i18n="@@gradesColComment">Commentaire</th>
+          <td mat-cell *matCellDef="let grade">{{ grade.comment }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let grade">
+            @if (canEdit()) {
+              <a mat-button color="primary" [routerLink]="['/grades', grade.id, 'edit']" i18n="@@gradesEdit"
+                >Modifier</a
+              >
+            }
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns()"></tr>
+      </table>
+    </div>
+  }
+</section>

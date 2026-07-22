@@ -1,0 +1,21 @@
+<div class="widget">
+  <h2>Notes à saisir</h2>
+
+  @if (loading()) {
+    <p>Chargement...</p>
+  } @else if (error()) {
+    <p class="error">Impossible de charger les notes à saisir.</p>
+  } @else if (entries().length === 0) {
+    <p>Rien à saisir pour le moment.</p>
+  } @else {
+    <ul>
+      @for (entry of entries(); track entry.id) {
+        <li>
+          <span class="course">{{ entry.courseName }}</span>
+          <span class="date">{{ entry.evaluationDate | date: 'dd/MM/yyyy' }}</span>
+          <span class="count">{{ entry.studentsToGrade }} à saisir</span>
+        </li>
+      }
+    </ul>
+  }
+</div>

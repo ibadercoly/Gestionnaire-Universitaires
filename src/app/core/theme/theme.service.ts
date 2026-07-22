@@ -1,0 +1,32 @@
+import { Injectable, effect, signal } from '@angular/core';
+
+export type Theme = 'light' | 'dark';
+
+const STORAGE_KEY = 'theme';
+
+function getInitialTheme(): Theme {
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (stored === 'light' || stored === 'dark') {
+    return stored;
+  }
+
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+/** Thème clair/sombre piloté par un signal ; appliqué via `data-theme` sur `<html>` (voir styles.scss) et persisté en localStorage. */
+@Injectable({ providedIn: 'root' })
+export class ThemeService {
+  readonly theme = signal<Theme>(getInitialTheme());
+
+  constructor() {
+    effect(() => {
+      const theme = this.theme();
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(STORAGE_KEY, theme);
+    });
+  }
+
+  toggle(): void {
+    this.theme.update((current) => (current === 'light' ? 'dark' : 'light'));
+  }
+}

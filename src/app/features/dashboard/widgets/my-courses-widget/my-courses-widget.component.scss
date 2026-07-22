@@ -1,0 +1,34 @@
+.widget {
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+
+  h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+
+    .count {
+      color: #666;
+      white-space: nowrap;
+    }
+  }
+
+  .error {
+    color: #b3261e;
+  }
+}

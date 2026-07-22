@@ -1,0 +1,10 @@
+@if (notificationService.notification(); as notification) {
+  <div
+    class="notification-banner"
+    [class.notification-banner--error]="notification.type === 'error'"
+    role="alert"
+  >
+    <span>{{ notification.message }}</span>
+    <button type="button" (click)="notificationService.clear()" aria-label="Fermer">×</button>
+  </div>
+}

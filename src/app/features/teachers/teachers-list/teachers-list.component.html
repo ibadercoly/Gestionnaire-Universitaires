@@ -1,0 +1,71 @@
+<section class="teachers">
+  <header class="teachers-header">
+    <h1>Gestion des enseignants</h1>
+    <a class="btn" routerLink="/teachers/new">Nouvel enseignant</a>
+  </header>
+
+  @if (actionError()) {
+    <p class="error">{{ actionError() }}</p>
+  }
+
+  @if (loading()) {
+    <p>Chargement...</p>
+  } @else if (loadError()) {
+    <p class="error">Impossible de charger les enseignants.</p>
+  } @else if (teachers().length === 0) {
+    <p>Aucun enseignant trouvé.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Matières</th>
+          <th>Statut</th>
+          <th>Compte</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (teacher of teachers(); track teacher.id) {
+          <tr>
+            <td>{{ teacher.firstName }} {{ teacher.lastName }}</td>
+            <td>{{ teacher.email }}</td>
+            <td>{{ teacher.subjects.join(', ') }}</td>
+            <td>{{ statusLabel(teacher.status) }}</td>
+            <td>
+              <span class="account" [class.account--inactive]="!teacher.active">
+                {{ teacher.active ? 'Actif' : 'Désactivé' }}
+              </span>
+            </td>
+            <td class="actions">
+              <a [routerLink]="['/teachers', teacher.id, 'edit']">Modifier</a>
+
+              @if (teacher.active) {
+                @if (confirmingDeactivateId() === teacher.id) {
+                  <button
+                    type="button"
+                    class="danger"
+                    [disabled]="deactivatingId() === teacher.id"
+                    (click)="confirmDeactivate(teacher)"
+                  >
+                    {{ deactivatingId() === teacher.id ? 'Désactivation...' : 'Confirmer ?' }}
+                  </button>
+                  <button type="button" (click)="cancelDeactivate()">Annuler</button>
+                } @else {
+                  <button type="button" (click)="askDeactivate(teacher.id)">Désactiver</button>
+                }
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      <button type="button" [disabled]="page() <= 1" (click)="goToPage(page() - 1)">Précédent</button>
+      <span>Page {{ page() }} / {{ totalPages() }}</span>
+      <button type="button" [disabled]="page() >= totalPages()" (click)="goToPage(page() + 1)">Suivant</button>
+    </div>
+  }
+</section>
